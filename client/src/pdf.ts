@@ -413,5 +413,8 @@ export async function buildChecklistPdf(
     `<< /Type /Pages /Kids [${pageObjIds.map((id) => `${id} 0 R`).join(" ")}] /Count ${pageObjIds.length} >>`,
   );
   const catalogId = doc.add(`<< /Type /Catalog /Pages ${pagesId} 0 R >>`);
-  return new Blob([doc.assemble(catalogId)], { type: "application/pdf" });
+  const pdf = doc.assemble(catalogId);
+  const buf = new ArrayBuffer(pdf.byteLength);
+  new Uint8Array(buf).set(pdf);
+  return new Blob([buf], { type: "application/pdf" });
 }
